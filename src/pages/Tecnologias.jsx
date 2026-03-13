@@ -1,70 +1,87 @@
-const items = [
-  {
-    img: "/assets/img/tecnologias_1.avif",
-    alt: "Drone agrícola",
-    title: "Drones agrícolas",
-    desc: "Usados para mapeamento aéreo, monitoramento de talhões e pulverização de precisão.",
-  },
-  {
-    img: "/assets/img/tecnologias_2.webp",
-    alt: "Sensores IoT",
-    title: "IoT e sensores",
-    desc: "Coletam dados do clima, solo e irrigação em tempo real para apoiar decisões operacionais.",
-  },
-  {
-    img: "/assets/img/tecnologias_3.webp",
-    alt: "Inteligência artificial no campo",
-    title: "Inteligência artificial",
-    desc: "Analisa padrões, prevê resultados e ajuda a reduzir custos com mais previsibilidade.",
-  },
-];
-
-const stages = [
-  "Coleta de dados em campo",
-  "Análise e interpretação",
-  "Tomada de decisão",
-  "Ação rápida e precisa",
-];
-
 export default function Tecnologias() {
+  const tecnologias = [
+    {
+      icon: "📡",
+      titulo: "Internet das Coisas (IoT)",
+      destaque: "Monitoramento contínuo",
+      descricao:
+        "Sensores conectados permitem acompanhar temperatura, umidade, irrigação e condições do solo em tempo real."
+    },
+    {
+      icon: "🚁",
+      titulo: "Drones no campo",
+      destaque: "Visão aérea estratégica",
+      descricao:
+        "Drones ajudam no mapeamento de áreas, identificação de falhas na plantação e análise visual com mais rapidez."
+    },
+    {
+      icon: "🤖",
+      titulo: "Inteligência Artificial",
+      destaque: "Decisão orientada por dados",
+      descricao:
+        "A IA apoia previsões, identificação de padrões e decisões mais rápidas com base em dados coletados no campo."
+    },
+    {
+      icon: "📊",
+      titulo: "Big Data agrícola",
+      destaque: "Mais previsibilidade",
+      descricao:
+        "Grandes volumes de informação podem ser organizados para melhorar produtividade, logística e planejamento rural."
+    },
+    {
+      icon: "⚙️",
+      titulo: "Automação agrícola",
+      destaque: "Operação mais eficiente",
+      descricao:
+        "Máquinas e processos automatizados reduzem falhas operacionais, aumentam eficiência e otimizam recursos."
+    },
+    {
+      icon: "🌱",
+      titulo: "Agricultura de precisão",
+      destaque: "Uso racional de insumos",
+      descricao:
+        "Tecnologias aplicadas por área, cultura e necessidade tornam a produção mais inteligente e sustentável."
+    }
+  ];
+
   return (
-    <section className="page-shell">
+    <section className="tech-page">
       <div className="site-container">
-        <div className="page-heading premium-heading">
-          <span className="section-kicker">INOVAÇÃO</span>
-          <h1>Principais tecnologias do agronegócio</h1>
+
+        <div className="tech-hero">
+          <span className="section-tag">Tecnologias</span>
+
+          <h1>Inovação aplicada ao agronegócio</h1>
+
           <p>
-            Ferramentas digitais tornam a produção mais eficiente, rastreável e sustentável em todas as etapas da operação.
+            O uso de tecnologia no campo fortalece a produtividade,
+            reduz desperdícios e torna a gestão rural mais moderna,
+            precisa e sustentável.
           </p>
         </div>
 
-        <div className="card-grid three-cols">
-          {items.map((item) => (
-            <article className="feature-card tech-card-pro" key={item.title}>
-              <img src={item.img} alt={item.alt} />
-              <div className="feature-card-body">
-                <h3>{item.title}</h3>
-                <p>{item.desc}</p>
+        <div className="tech-grid-modern">
+          {tecnologias.map((item) => (
+            <article className="tech-card-modern" key={item.titulo}>
+
+              <div className="tech-card-top">
+                <div className="tech-icon">
+                  {item.icon}
+                </div>
+
+                <span className="tech-badge">
+                  {item.destaque}
+                </span>
               </div>
+
+              <h3>{item.titulo}</h3>
+
+              <p>{item.descricao}</p>
+
             </article>
           ))}
         </div>
 
-        <div className="process-panel">
-          <div>
-            <span className="section-kicker">FLUXO DE VALOR</span>
-            <h2 className="section-title">Como a tecnologia melhora a operação rural</h2>
-          </div>
-
-          <div className="timeline-steps">
-            {stages.map((item, index) => (
-              <article className="timeline-step" key={item}>
-                <strong>{String(index + 1).padStart(2, "0")}</strong>
-                <span>{item}</span>
-              </article>
-            ))}
-          </div>
-        </div>
       </div>
     </section>
   );
